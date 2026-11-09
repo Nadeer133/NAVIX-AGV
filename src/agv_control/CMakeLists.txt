@@ -11,4 +11,12 @@ find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
+add_executable(AGV_StampedVelocityConverter src/AGV_StampedVelocityConverter.cpp)
+ament_target_dependencies(AGV_StampedVelocityConverter rclcpp geometry_msgs)
+
+install(TARGETS
+  AGV_StampedVelocityConverter
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()
