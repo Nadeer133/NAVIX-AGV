@@ -10,12 +10,17 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 
 add_executable(AGV_StampedVelocityConverter src/AGV_StampedVelocityConverter.cpp)
 ament_target_dependencies(AGV_StampedVelocityConverter rclcpp geometry_msgs)
 
+add_executable(AGV_FaultInjector src/AGV_FaultInjector.cpp)
+ament_target_dependencies(AGV_FaultInjector rclcpp sensor_msgs)
+
 install(TARGETS
   AGV_StampedVelocityConverter
+  AGV_FaultInjector
   DESTINATION lib/${PROJECT_NAME}
 )
 
