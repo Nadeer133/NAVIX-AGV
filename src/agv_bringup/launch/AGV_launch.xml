@@ -1,19 +1,19 @@
 <launch>
     <!-- Define paths -->
     <let name="urdf_path" 
-         value="$(find-pkg-share my_robot_description)/urdf/AGV_model.xacro" />
+         value="$(find-pkg-share agv_description)/urdf/AGV_model.xacro" />
 
      <!-- Gazebo_Worlds paths -->    
     <let name="worlds_path" 
-         value="$(find-pkg-share my_ros2_bringup)/worlds/AGV_world.sdf" />
+         value="$(find-pkg-share agv_bringup)/worlds/AGV_world.sdf" />
 
     <!-- bridging gazebo and ros2-->
     <let name="gazebo_config_path"
-         value="$(find-pkg-share my_ros2_bringup)/config/AGV_bridge.yaml" />
+         value="$(find-pkg-share agv_bringup)/config/AGV_bridge.yaml" />
 
     <!-- AGV slam params config-->
     <let name="agv_slam_params_path"
-         value="$(find-pkg-share my_ros2_bringup)/config/AGV_slam_params.yaml" />
+         value="$(find-pkg-share agv_bringup)/config/AGV_slam_params.yaml" />
 
     <!-- Robot State Publisher -->
     <node pkg="robot_state_publisher" exec="robot_state_publisher">
@@ -37,7 +37,7 @@
 
     <!-- Rviz_Config_Path-->
     <let name="agv_rviz_config_path"
-         value="$(find-pkg-share my_robot_description)/rviz/AGV_Rviz_Config.rviz"/>
+         value="$(find-pkg-share agv_description)/rviz/AGV_Rviz_Config.rviz"/>
 
     <!-- RViz2 node loading the custom config -->
     <node
@@ -66,13 +66,13 @@
     output="screen"/>
 
     <!-- NAV2 NAVIGATION -->
-    <include file="$(find-pkg-share my_ros2_bringup)/launch/AGV_bringup_launch.py">
+    <include file="$(find-pkg-share agv_bringup)/launch/AGV_bringup_launch.py">
 
     <arg name="map"
-         value="$(find-pkg-share my_ros2_bringup)/maps/AGV_map.yaml"/>
+         value="$(find-pkg-share agv_bringup)/maps/AGV_map.yaml"/>
 
     <arg name="params_file"
-         value="$(find-pkg-share my_ros2_bringup)/config/AGV_nav2_params.yaml"/>
+         value="$(find-pkg-share agv_bringup)/config/AGV_nav2_params.yaml"/>
 
     <arg name="use_sim_time" value="true"/>
     <arg name="slam" value="False"/>

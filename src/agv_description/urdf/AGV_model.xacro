@@ -407,7 +407,7 @@
       name="gz_ros2_control::GazeboSimROS2ControlPlugin">
 
       <parameters>
-        $(find my_ros2_bringup)/config/ackermann_controller.yaml
+        $(find agv_bringup)/config/ackermann_controller.yaml
       </parameters>
 
     </plugin>

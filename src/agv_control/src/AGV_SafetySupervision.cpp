@@ -1,6 +1,6 @@
 #include "rclcpp/rclcpp.hpp"
-#include "my_ros2_interfaces/msg/agv_health_state.hpp"
-#include "my_ros2_interfaces/msg/agv_actv_lidar_channel.hpp"
+#include "agv_interfaces/msg/agv_health_state.hpp"
+#include "agv_interfaces/msg/agv_actv_lidar_channel.hpp"
 #include "sensor_msgs/msg/laser_scan.hpp"
 #include "geometry_msgs/msg/twist_stamped.hpp"
 #include "geometry_msgs/msg/pose_stamped.hpp" //goal position msg type
@@ -21,7 +21,7 @@ public:
         
         velpub_=this->create_publisher<geometry_msgs::msg::TwistStamped>("/ackermann_steering_controller/reference",1);
         
-        healthstpub_=this->create_publisher<my_ros2_interfaces::msg::AgvHealthState>("/agv_healthstate",10);
+        healthstpub_=this->create_publisher<agv_interfaces::msg::AgvHealthState>("/agv_healthstate",10);
         
         goalstatussub_=this->create_subscription<action_msgs::msg::GoalStatusArray>("/navigate_to_pose/_action/status",1,std::bind(&SafetySupervisionNode::goalstatusCallBack,this,std::placeholders::_1));
         goalposesub_=this->create_subscription<geometry_msgs::msg::PoseStamped>("/goal_pose",1,std::bind(&SafetySupervisionNode::goalposeCallBack,this,std::placeholders::_1));
@@ -29,7 +29,7 @@ public:
         
         RCLCPP_INFO(this->get_logger(),"Safety Supervision Node Active!");
 
-        actvchnlpub_=this->create_publisher<my_ros2_interfaces::msg::AgvActvLidarChannel>("/agv_actvlidarchnl",1);
+        actvchnlpub_=this->create_publisher<agv_interfaces::msg::AgvActvLidarChannel>("/agv_actvlidarchnl",1);
         active_channel_.chnl=1;
     }
 private:
@@ -115,8 +115,8 @@ private:
         goal_received_ =true;
     }
 
-my_ros2_interfaces::msg::AgvActvLidarChannel active_channel_;//0:no actv channels, 1: prim active, 2: sec active
-rclcpp::Publisher<my_ros2_interfaces::msg::AgvActvLidarChannel>::SharedPtr actvchnlpub_;
+agv_interfaces::msg::AgvActvLidarChannel active_channel_;//0:no actv channels, 1: prim active, 2: sec active
+rclcpp::Publisher<agv_interfaces::msg::AgvActvLidarChannel>::SharedPtr actvchnlpub_;
 
 geometry_msgs::msg::PoseStamped lastgoal_;
 bool goal_received_ = false;
@@ -129,11 +129,11 @@ std::chrono::steady_clock::time_point last_primcommand_time;
 std::chrono::steady_clock::time_point last_seccommand_time;
 uint8_t glstatus_;
 
-my_ros2_interfaces::msg::AgvHealthState agvhealthst_;
+agv_interfaces::msg::AgvHealthState agvhealthst_;
 rclcpp::TimerBase::SharedPtr watchdogtimer_;
 
 rclcpp::Publisher<sensor_msgs::msg::LaserScan>::SharedPtr scanpub_;
-rclcpp::Publisher<my_ros2_interfaces::msg::AgvHealthState>::SharedPtr healthstpub_;
+rclcpp::Publisher<agv_interfaces::msg::AgvHealthState>::SharedPtr healthstpub_;
 rclcpp::Publisher<geometry_msgs::msg::TwistStamped>::SharedPtr velpub_;
 rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr goalposepub_;
 

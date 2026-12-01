@@ -252,7 +252,7 @@ Paho is a compiled library. nlohmann JSON is header-only. Both expose CMake targ
 <depend>nlohmann-json-dev</depend>
 ```
 
-Keep the existing ROS dependencies: rclcpp, my_ros2_interfaces, sensor_msgs, geometry_msgs, action_msgs, nav_msgs, nav2_msgs, plus those required by other executables.
+Keep the existing ROS dependencies: rclcpp, agv_interfaces, sensor_msgs, geometry_msgs, action_msgs, nav_msgs, nav2_msgs, plus those required by other executables.
 
 ### Corrected CMake configuration
 
@@ -262,7 +262,7 @@ find_package(nlohmann_json REQUIRED)
 
 add_executable(AGV_FleetMonitoringDashboard src/AGV_FleetMonitoringDashboard.cpp)
 ament_target_dependencies(AGV_FleetMonitoringDashboard
-    rclcpp my_ros2_interfaces sensor_msgs geometry_msgs action_msgs nav_msgs nav2_msgs
+    rclcpp agv_interfaces sensor_msgs geometry_msgs action_msgs nav_msgs nav2_msgs
 )
 target_link_libraries(AGV_FleetMonitoringDashboard
     PahoMqttCpp::paho-mqttpp3

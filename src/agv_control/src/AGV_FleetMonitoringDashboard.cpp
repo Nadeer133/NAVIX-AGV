@@ -1,7 +1,7 @@
 #include "rclcpp/rclcpp.hpp"
-#include "my_ros2_interfaces/msg/agv_health_state.hpp"
-#include "my_ros2_interfaces/msg/agv_actv_lidar_channel.hpp"
-#include "my_ros2_interfaces/msg/agv_fault_injection.hpp"
+#include "agv_interfaces/msg/agv_health_state.hpp"
+#include "agv_interfaces/msg/agv_actv_lidar_channel.hpp"
+#include "agv_interfaces/msg/agv_fault_injection.hpp"
 #include "action_msgs/msg/goal_status_array.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 #include "geometry_msgs/msg/pose_stamped.hpp"
@@ -19,8 +19,8 @@ class FleetMonitoringDashboard : public rclcpp::Node
 public:
     FleetMonitoringDashboard() : Node("fleet_monitor"),client_("tcp://localhost:1883","agv_001")
     {
-        healthstsub_=this->create_subscription<my_ros2_interfaces::msg::AgvHealthState>("/agv_healthstate",1,std::bind(&FleetMonitoringDashboard::healthstateCallBack,this,std::placeholders::_1));
-        actvchnlsub_=this->create_subscription<my_ros2_interfaces::msg::AgvActvLidarChannel>("/agv_actvlidarchnl",1,std::bind(&FleetMonitoringDashboard::ActvLidarChannelCallBack,this,std::placeholders::_1));
+        healthstsub_=this->create_subscription<agv_interfaces::msg::AgvHealthState>("/agv_healthstate",1,std::bind(&FleetMonitoringDashboard::healthstateCallBack,this,std::placeholders::_1));
+        actvchnlsub_=this->create_subscription<agv_interfaces::msg::AgvActvLidarChannel>("/agv_actvlidarchnl",1,std::bind(&FleetMonitoringDashboard::ActvLidarChannelCallBack,this,std::placeholders::_1));
         navgoalstsub_=this->create_subscription<action_msgs::msg::GoalStatusArray>("/navigate_to_pose/_action/status",1,std::bind(&FleetMonitoringDashboard::navgoalstCallBack,this,std::placeholders::_1));
         navodomsub_=this->create_subscription<nav_msgs::msg::Odometry>("/ackermann_steering_controller/odometry",1,std::bind(&FleetMonitoringDashboard::navodomCallBack,this,std::placeholders::_1));
         currdestsub_=this->create_subscription<geometry_msgs::msg::PoseStamped>("/goal_pose",1,std::bind(&FleetMonitoringDashboard::currdestCallBack,this,std::placeholders::_1));
@@ -28,7 +28,7 @@ public:
         currpossub_=this->create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>("/amcl_pose",1,std::bind(&FleetMonitoringDashboard::currposeCallBack,this,std::placeholders::_1));
         steeragsub_=this->create_subscription<sensor_msgs::msg::JointState>("/joint_states",1,std::bind(&FleetMonitoringDashboard::steeragCallBack,this,std::placeholders::_1));
 
-        faultcmdpub_=this->create_publisher<my_ros2_interfaces::msg::AgvFaultInjection>(
+        faultcmdpub_=this->create_publisher<agv_interfaces::msg::AgvFaultInjection>(
             "/agv_fault_command",10);
 
 
@@ -57,12 +57,12 @@ public:
 
 private:
 
-    void healthstateCallBack(const my_ros2_interfaces::msg::AgvHealthState::SharedPtr healthstmsg_){
+    void healthstateCallBack(const agv_interfaces::msg::AgvHealthState::SharedPtr healthstmsg_){
         healthstate_ = *healthstmsg_;
         healthst_ = healthstate_.msg; //overall health status: normal/failop/error
     }
 
-    void ActvLidarChannelCallBack(const my_ros2_interfaces::msg::AgvActvLidarChannel::SharedPtr actvchnlmsg_){
+    void ActvLidarChannelCallBack(const agv_interfaces::msg::AgvActvLidarChannel::SharedPtr actvchnlmsg_){
         actvlidarchnl_=*actvchnlmsg_;
         if(actvlidarchnl_.chnl==0){
             primlidst_="FAULTY";
@@ -172,7 +172,7 @@ private:
         }
 
         // Convert the string payload into a ROS 2 UInt8 message.
-        my_ros2_interfaces::msg::AgvFaultInjection faultmsg;
+        agv_interfaces::msg::AgvFaultInjection faultmsg;
         faultmsg.data = static_cast<uint8_t>(std::stoi(payload));
 
         // Forward the command to the existing fault injector.
@@ -235,14 +235,14 @@ private:
 
 // NEW: ROS 2 publisher for fault injection commands.
 // Declared before the MQTT client so it outlives the client.
-rclcpp::Publisher<my_ros2_interfaces::msg::AgvFaultInjection>::SharedPtr faultcmdpub_;
+rclcpp::Publisher<agv_interfaces::msg::AgvFaultInjection>::SharedPtr faultcmdpub_;
 
 mqtt::async_client client_;
 
-my_ros2_interfaces::msg::AgvHealthState healthstate_;
+agv_interfaces::msg::AgvHealthState healthstate_;
 std::string healthst_="UNDEFINED";//overall health status: normal/failop/error
 
-my_ros2_interfaces::msg::AgvActvLidarChannel actvlidarchnl_;
+agv_interfaces::msg::AgvActvLidarChannel actvlidarchnl_;
 std::string channelID_="UNDEFINED"; //init value sna
 std::string primlidst_="UNDEFINED";
 std::string seclidst_="UNDEFINED";
@@ -270,8 +270,8 @@ sensor_msgs::msg::JointState steerag_;
 double steerag_left_=0.0;
 double steerag_right_=0.0;
 
-rclcpp::Subscription<my_ros2_interfaces::msg::AgvHealthState>::SharedPtr healthstsub_;       //safety supervision
-rclcpp::Subscription<my_ros2_interfaces::msg::AgvActvLidarChannel>::SharedPtr actvchnlsub_;
+rclcpp::Subscription<agv_interfaces::msg::AgvHealthState>::SharedPtr healthstsub_;       //safety supervision
+rclcpp::Subscription<agv_interfaces::msg::AgvActvLidarChannel>::SharedPtr actvchnlsub_;
 
 rclcpp::Subscription<action_msgs::msg::GoalStatusArray>::SharedPtr navgoalstsub_; //navigation information
 rclcpp::Subscription<geometry_msgs::msg::PoseStamped>::SharedPtr currdestsub_;

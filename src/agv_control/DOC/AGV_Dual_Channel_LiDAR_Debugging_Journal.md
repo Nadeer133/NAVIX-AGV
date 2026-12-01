@@ -169,23 +169,23 @@ Parallel one-shot samples after restart:
 ## 4. Custom health message could not be echoed
 
 ```text
-The message type 'my_ros2_interfaces/msg/AgvHealthState' is invalid
+The message type 'agv_interfaces/msg/AgvHealthState' is invalid
 ```
 
 ROS discovery can expose a topic even when the local CLI cannot load its custom interface. The leading explanation was an unsourced workspace in the terminal.
 
 ```bash
 source ~/ros2_ws/install/setup.bash
-ros2 interface show my_ros2_interfaces/msg/AgvHealthState
+ros2 interface show agv_interfaces/msg/AgvHealthState
 ros2 topic echo /agv_healthstate
 ```
 
 If still invalid, check the installed package and rebuild the interface if necessary:
 
 ```bash
-ros2 pkg prefix my_ros2_interfaces
+ros2 pkg prefix agv_interfaces
 cd ~/ros2_ws
-colcon build --symlink-install --packages-select my_ros2_interfaces
+colcon build --symlink-install --packages-select agv_interfaces
 source install/setup.bash
 ```
 
