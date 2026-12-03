@@ -25,15 +25,22 @@
     <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
         <arg name="gz_args" value="-r $(var worlds_path)"/>
         <!-- <arg name="gz_args" value="-r empty.sdf"/> -->
-    </include> 
+    </include>
 
-    <!-- spawning the robot -->
-    <node pkg="ros_gz_sim" exec="create" args="-topic robot_description -name AGV -x -30.0 -y 60.0 -z 0.0 -Y 0.0"/>
-    
+    <!-- Gazebo Traffic Motion -->
+    <executable
+        cmd="ros2 run agv_control AGV_GazeboTrafficMotion"
+        name="agv_gazebotrafficmotion"
+        output="screen"/>
+
+    <!-- Spawning the robot -->
+    <node pkg="ros_gz_sim" exec="create"
+          args="-topic robot_description -name AGV -x -30.0 -y 60.0 -z 0.0 -Y 0.0"/>
+
     <!-- bridging gazebo and ros2-->
     <node pkg="ros_gz_bridge" exec="parameter_bridge">
-          <param name="config_file" value="$(var gazebo_config_path)"/>
-    </node> 
+        <param name="config_file" value="$(var gazebo_config_path)"/>
+    </node>
 
     <!-- Rviz_Config_Path-->
     <let name="agv_rviz_config_path"
@@ -41,87 +48,86 @@
 
     <!-- RViz2 node loading the custom config -->
     <node
-    pkg="rviz2"
-    exec="rviz2"
-    output="screen"
-    args="-d $(var agv_rviz_config_path)">
+        pkg="rviz2"
+        exec="rviz2"
+        output="screen"
+        args="-d $(var agv_rviz_config_path)">
 
-    <param name="use_sim_time" value="true"/>
+        <param name="use_sim_time" value="true"/>
     </node>
 
     <!-- Joint State Broadcaster -->
     <node
-    pkg="controller_manager"
-    exec="spawner"
-    name="joint_state_broadcaster_spawner"
-    args="joint_state_broadcaster --controller-manager /controller_manager"
-    output="screen"/>
+        pkg="controller_manager"
+        exec="spawner"
+        name="joint_state_broadcaster_spawner"
+        args="joint_state_broadcaster --controller-manager /controller_manager"
+        output="screen"/>
 
     <!-- Ackermann Steering Controller -->
     <node
-    pkg="controller_manager"
-    exec="spawner"
-    name="ackermann_controller_spawner"
-    args="ackermann_steering_controller --controller-manager /controller_manager --controller-ros-args=-r --controller-ros-args=/ackermann_steering_controller/tf_odometry:=/tf"
-    output="screen"/>
+        pkg="controller_manager"
+        exec="spawner"
+        name="ackermann_controller_spawner"
+        args="ackermann_steering_controller --controller-manager /controller_manager --controller-ros-args=-r --controller-ros-args=/ackermann_steering_controller/tf_odometry:=/tf"
+        output="screen"/>
 
     <!-- NAV2 NAVIGATION -->
     <include file="$(find-pkg-share agv_bringup)/launch/AGV_bringup_launch.py">
 
-    <arg name="map"
-         value="$(find-pkg-share agv_bringup)/maps/AGV_map.yaml"/>
+        <arg name="map"
+             value="$(find-pkg-share agv_bringup)/maps/AGV_map.yaml"/>
 
-    <arg name="params_file"
-         value="$(find-pkg-share agv_bringup)/config/AGV_nav2_params.yaml"/>
+        <arg name="params_file"
+             value="$(find-pkg-share agv_bringup)/config/AGV_nav2_params.yaml"/>
 
-    <arg name="use_sim_time" value="true"/>
-    <arg name="slam" value="False"/>
-    <arg name="autostart" value="True"/>
+        <arg name="use_sim_time" value="true"/>
+        <arg name="slam" value="False"/>
+        <arg name="autostart" value="True"/>
 
     </include>
 
     <!-- TWIST TO TWISTSTAMPED CONVERTER -->
     <node
-    pkg="agv_control"
-    exec="AGV_StampedVelocityConverter"
-    name="agv_stampedvelocityconverter"
-    output="screen">
+        pkg="agv_control"
+        exec="AGV_StampedVelocityConverter"
+        name="agv_stampedvelocityconverter"
+        output="screen">
 
-    <param name="use_sim_time" value="true"/>
+        <param name="use_sim_time" value="true"/>
 
     </node>
 
     <!-- Fault Injection Node -->
     <node
-    pkg="agv_control"
-    exec="AGV_FaultInjector"
-    name="agv_faultinjector"
-    output="screen">
+        pkg="agv_control"
+        exec="AGV_FaultInjector"
+        name="agv_faultinjector"
+        output="screen">
 
-    <param name="use_sim_time" value="true"/>
+        <param name="use_sim_time" value="true"/>
 
     </node>
 
     <!-- Safety Supervision Node -->
     <node
-    pkg="agv_control"
-    exec="AGV_SafetySupervision"
-    name="agv_safetysupervision"
-    output="screen">
+        pkg="agv_control"
+        exec="AGV_SafetySupervision"
+        name="agv_safetysupervision"
+        output="screen">
 
-    <param name="use_sim_time" value="true"/>
+        <param name="use_sim_time" value="true"/>
 
     </node>
 
     <!-- Fleet Monitoring Dashboard Node -->
     <node
-    pkg="agv_control"
-    exec="AGV_FleetMonitoringDashboard"
-    name="agv_fleetmonitoringdashboard"
-    output="screen">
+        pkg="agv_control"
+        exec="AGV_FleetMonitoringDashboard"
+        name="agv_fleetmonitoringdashboard"
+        output="screen">
 
     </node>
-
 
     <!-- Keyboard Teleoperation -->
     <!--

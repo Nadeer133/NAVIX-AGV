@@ -108,22 +108,22 @@ controller_server:
     general_goal_checker:
       stateful: True
       plugin: "nav2_controller::SimpleGoalChecker"
-      xy_goal_tolerance: 0.25
-      yaw_goal_tolerance: 0.5
+      xy_goal_tolerance: 0.5
+      yaw_goal_tolerance: 0.7
     FollowPath:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController" #chosing RPP instead of MPPI controller
        # Maximum desired forward speed (m/s)
-      desired_linear_vel: 0.8
+      desired_linear_vel: 2.0
 
       # Distance ahead of the robot used for path tracking (m)
-      lookahead_dist: 0.6
+      lookahead_dist: 1.5
 
       # Use a fixed lookahead distance initially
       use_velocity_scaled_lookahead_dist: false
 
       # Reduce speed when approaching the destination
       min_approach_linear_velocity: 0.05
-      approach_velocity_scaling_dist: 0.6
+      approach_velocity_scaling_dist: 1.5
 
       # Enable collision checking
       use_collision_detection: true
@@ -141,7 +141,7 @@ controller_server:
       use_rotate_to_heading: false
 
       # Forward-only navigation initially
-      allow_reversing: false
+      allow_reversing: true
 
       # TF tolerance
       transform_tolerance: 0.1
@@ -159,8 +159,8 @@ local_costmap:
       global_frame: odom
       robot_base_frame: base_footprint_link
       rolling_window: true
-      width: 5
-      height: 5
+      width: 10
+      height: 10
       resolution: 0.05
       footprint: "[[0.40, 0.43], [0.40, -0.43], [-0.40, -0.43], [-0.40, 0.43]]"
       plugins: ["obstacle_layer", "inflation_layer"]
@@ -171,18 +171,17 @@ local_costmap:
       obstacle_layer:
         plugin: "nav2_costmap_2d::ObstacleLayer"
         enabled: true
-
-      observation_sources: scan
-      scan:
-        topic: /scan
-        data_type: "LaserScan"    
-        marking: true
-        clearing: true
-        obstacle_max_range: 2.5
-        obstacle_min_range: 0.12
-        raytrace_max_range: 3.0
-        raytrace_min_range: 0.12
-        max_obstacle_height: 2.0
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: "LaserScan"    
+          marking: true
+          clearing: true
+          obstacle_max_range: 4.0
+          obstacle_min_range: 0.12
+          raytrace_max_range: 4.5
+          raytrace_min_range: 0.12
+          max_obstacle_height: 2.0
       static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
         map_subscribe_transient_local: True
@@ -209,9 +208,9 @@ global_costmap:
           clearing: True
           marking: True
           data_type: "LaserScan"
-          raytrace_max_range: 3.0
+          raytrace_max_range: 4.5
           raytrace_min_range: 0.12
-          obstacle_max_range: 2.5
+          obstacle_max_range: 4.0
           obstacle_min_range: 0.12
       static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
@@ -252,7 +251,7 @@ planner_server:
       allow_unknown: true
 
       # Forward-only, car-like motion
-      motion_model_for_search: "DUBIN"
+      motion_model_for_search: "REEDS_SHEPP"
 
       # Minimum turning radius in metres
       minimum_turning_radius: 1.05
@@ -332,8 +331,8 @@ velocity_smoother:
     stamp_smoothed_velocity_with_smoothing_time: False
     scale_velocities: False
     feedback: "OPEN_LOOP"
-    max_velocity: [0.8, 0.0, 0.76]
-    min_velocity: [0.0, 0.0, -0.76]
+    max_velocity: [2.0, 0.0, 1.90]
+    min_velocity: [-2.0, 0.0, -1.90]
     max_accel: [2.5, 0.0, 3.2]
     max_decel: [-2.5, 0.0, -3.2]
     odom_topic: "odom"
