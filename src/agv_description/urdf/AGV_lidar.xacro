@@ -13,7 +13,7 @@
       <geometry>
         <cylinder radius="${lidar_body_radius}" length="${lidar_body_length}"/>
     </geometry>
-    <material name="AGV_black"/>
+    <material name="AGV_graphite"/>
     </visual>
 
     <collision>

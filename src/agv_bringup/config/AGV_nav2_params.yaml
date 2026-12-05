@@ -88,7 +88,7 @@ controller_server:
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
     min_theta_velocity_threshold: 0.001
-    failure_tolerance: 0.3
+    failure_tolerance: 2.0
     progress_checker_plugins: ["progress_checker"]
     goal_checker_plugins: ["general_goal_checker"] # "precise_goal_checker"
     controller_plugins: ["FollowPath"]
@@ -116,7 +116,7 @@ controller_server:
       desired_linear_vel: 2.0
 
       # Distance ahead of the robot used for path tracking (m)
-      lookahead_dist: 1.5
+      lookahead_dist: 1.0
 
       # Use a fixed lookahead distance initially
       use_velocity_scaled_lookahead_dist: false
@@ -135,8 +135,10 @@ controller_server:
       regulated_linear_scaling_min_speed: 0.15
 
       # Initially disable obstacle-proximity speed regulation
-      use_cost_regulated_linear_velocity_scaling: false
-
+      use_cost_regulated_linear_velocity_scaling: true
+      cost_scaling_dist: 0.6
+      cost_scaling_gain: 0.8
+      inflation_cost_scaling_factor: 3.0
       # Ackermann robots cannot rotate in place
       use_rotate_to_heading: false
 
