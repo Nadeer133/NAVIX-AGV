@@ -38,7 +38,7 @@ NAVIX is also part of my journey towards a career in software development within
 
 ## System Architecture
 
-![NAVIX system architecture](docs/images/NAVIX_Arch.png)
+![NAVIX system architecture](docs/images/NAVIX_ARCH.png)
 
 The architecture integrates simulation, autonomous navigation, vehicle control, safety supervision and remote monitoring. My custom ROS 2 nodes are implemented in C++.
 

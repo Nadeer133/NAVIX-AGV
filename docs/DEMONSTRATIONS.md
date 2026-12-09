@@ -12,7 +12,15 @@ Overview of the custom vehicle and urban Gazebo environment with scripted traffi
 
 [Watch on YouTube](https://youtu.be/cgbVmsFaPSE)
 
-## 02 — Ackermann Steering and Vehicle Control
+## 02 — System Bringup and Initialisation
+
+ROS 2 launch execution, subsystem startup and RViz2 visualisation.
+
+[![Watch System Bringup and Initialisation](https://img.youtube.com/vi/edmiI5Up6RQ/hqdefault.jpg)](https://youtu.be/edmiI5Up6RQ)
+
+[Watch on YouTube](https://youtu.be/edmiI5Up6RQ)
+
+## 03 — Ackermann Steering and Vehicle Control
 
 Front steering and rear traction control using ros2_control.
 
@@ -20,7 +28,7 @@ Front steering and rear traction control using ros2_control.
 
 [Watch on YouTube](https://youtu.be/LbsHcRfSvi8)
 
-## 03 — Unknown Static Obstacle Avoidance
+## 04 — Unknown Static Obstacle Avoidance
 
 Navigation around a previously unmapped static obstacle using LiDAR and Nav2 costmap updates.
 
@@ -28,7 +36,7 @@ Navigation around a previously unmapped static obstacle using LiDAR and Nav2 cos
 
 [Watch on YouTube](https://youtu.be/1YDZwKY9ndU)
 
-## 04 — Dynamic Obstacle Avoidance
+## 05 — Dynamic Obstacle Avoidance
 
 Autonomous navigation in the presence of scripted moving traffic.
 
@@ -36,7 +44,7 @@ Autonomous navigation in the presence of scripted moving traffic.
 
 [Watch on YouTube](https://youtu.be/rsz_LCyXz-8)
 
-## 05 — Fleet Monitoring Dashboard
+## 06 — Fleet Monitoring Dashboard
 
 Live telemetry, navigation status, operational health and simulated fault injection through ROS 2 and MQTT.
 
@@ -44,7 +52,7 @@ Live telemetry, navigation status, operational health and simulated fault inject
 
 [Watch on YouTube](https://youtu.be/gElu1wShKOM)
 
-## 06 — Single-Channel LiDAR Fault and Recovery
+## 07 — Single-Channel LiDAR Fault and Recovery
 
 Automatic failover to the secondary communication channel following an injected primary-channel fault.
 
@@ -52,20 +60,12 @@ Automatic failover to the secondary communication channel following an injected 
 
 [Watch on YouTube](https://youtu.be/IZR51agVJH8)
 
-## 07 — Dual-Channel LiDAR Fault and Protective Stop
+## 08 — Dual-Channel LiDAR Fault and Protective Stop
 
 Protective stopping following loss of both communication channels, followed by restoration and mission recovery.
 
 [![Watch Dual-Channel LiDAR Fault and Protective Stop](https://img.youtube.com/vi/gTzIPN1NTOs/hqdefault.jpg)](https://youtu.be/gTzIPN1NTOs)
 
 [Watch on YouTube](https://youtu.be/gTzIPN1NTOs)
-
-## 08 — System Bringup and Initialisation
-
-ROS 2 launch execution, subsystem startup and RViz2 visualisation.
-
-[![Watch System Bringup and Initialisation](https://img.youtube.com/vi/edmiI5Up6RQ/hqdefault.jpg)](https://youtu.be/edmiI5Up6RQ)
-
-[Watch on YouTube](https://youtu.be/edmiI5Up6RQ)
 
 For the setup instructions and verification scope, see [Installation](INSTALLATION.md) and [Verification and Limitations](VERIFICATION_AND_LIMITATIONS.md).
