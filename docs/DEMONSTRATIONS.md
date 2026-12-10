@@ -8,7 +8,7 @@ These individual simulation recordings complement the [full project showcase](ht
 
 Overview of the custom vehicle and urban Gazebo environment with scripted traffic.
 
-[![Watch Vehicle and Urban Simulation Environment](https://img.youtube.com/vi/cgbVmsFaPSE/hqdefault.jpg)](https://youtu.be/cgbVmsFaPSE)
+[![Watch Vehicle and Urban Simulation Environment](https://img.youtube.com/vi/IEKvaS1sUvY/hqdefault.jpg)](https://youtu.be/IEKvaS1sUvY)
 
 [Watch on YouTube](https://youtu.be/IEKvaS1sUvY)
 
@@ -24,7 +24,7 @@ ROS 2 launch execution, subsystem startup and RViz2 visualisation.
 
 Front steering and rear traction control using ros2_control.
 
-[![Watch Ackermann Steering and Vehicle Control](https://img.youtube.com/vi/LbsHcRfSvi8/hqdefault.jpg)](https://youtu.be/LbsHcRfSvi8)
+[![Watch Ackermann Steering and Vehicle Control](https://img.youtube.com/vi/rcakbtIgmGU/hqdefault.jpg)](https://youtu.be/rcakbtIgmGU)
 
 [Watch on YouTube](https://youtu.be/rcakbtIgmGU)
 
