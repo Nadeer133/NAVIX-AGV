@@ -10,7 +10,7 @@ Overview of the custom vehicle and urban Gazebo environment with scripted traffi
 
 [![Watch Vehicle and Urban Simulation Environment](https://img.youtube.com/vi/cgbVmsFaPSE/hqdefault.jpg)](https://youtu.be/cgbVmsFaPSE)
 
-[Watch on YouTube](https://youtu.be/cgbVmsFaPSE)
+[Watch on YouTube](https://youtu.be/IEKvaS1sUvY)
 
 ## 02 — System Bringup and Initialisation
 
@@ -26,7 +26,7 @@ Front steering and rear traction control using ros2_control.
 
 [![Watch Ackermann Steering and Vehicle Control](https://img.youtube.com/vi/LbsHcRfSvi8/hqdefault.jpg)](https://youtu.be/LbsHcRfSvi8)
 
-[Watch on YouTube](https://youtu.be/LbsHcRfSvi8)
+[Watch on YouTube](https://youtu.be/rcakbtIgmGU)
 
 ## 04 — Unknown Static Obstacle Avoidance
 
