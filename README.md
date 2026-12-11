@@ -20,9 +20,16 @@ NAVIX is also part of my journey towards a career in software development within
 
 ## Project Showcase
 
-[![Watch the NAVIX project showcase](https://img.youtube.com/vi/fSoxzQ4Uh3Q/hqdefault.jpg)](https://youtu.be/WFaSiIsQIlc)
+<p align="center">
+  <a href="https://youtu.be/ZbTuEHUnRDE">
+    <img src="https://img.youtube.com/vi/ZbTuEHUnRDE/hqdefault.jpg" alt="Watch the NAVIX project showcase" width="640">
+  </a>
+</p>
 
-[Watch the full project showcase on YouTube](https://youtu.be/WFaSiIsQIlc) — developed and demonstrated entirely in simulation.
+<p align="center">
+  <a href="https://youtu.be/ZbTuEHUnRDE">Watch the full project showcase on YouTube</a>
+  — developed and demonstrated entirely in simulation.
+</p>
 
 ## What I Have Implemented So Far
 

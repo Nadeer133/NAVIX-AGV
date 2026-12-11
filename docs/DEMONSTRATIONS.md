@@ -2,7 +2,7 @@
 
 [Back to project README](../README.md)
 
-These individual simulation recordings complement the [full project showcase](https://youtu.be/fSoxzQ4Uh3Q). The LiDAR fault demonstrations use two independently fault-injectable communication channels from a single simulated LiDAR source.
+These individual simulation recordings complement the [full project showcase](https://youtu.be/ZbTuEHUnRDE). The LiDAR fault demonstrations use two independently fault-injectable communication channels from a single simulated LiDAR source.
 
 ## 01 — Vehicle and Urban Simulation Environment
 
