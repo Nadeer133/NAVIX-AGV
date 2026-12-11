@@ -22,7 +22,7 @@ NAVIX is also part of my journey towards a career in software development within
 
 <p align="center">
   <a href="https://youtu.be/ZbTuEHUnRDE">
-    <img src="https://img.youtube.com/vi/ZbTuEHUnRDE/hqdefault.jpg" alt="Watch the NAVIX project showcase" width="640">
+    <img src="docs/images/NAVIX AGV Engineering Showcase.png" alt="Watch the NAVIX project showcase" width="640">
   </a>
 </p>
 
