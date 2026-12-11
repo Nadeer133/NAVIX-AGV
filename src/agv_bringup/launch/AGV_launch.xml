@@ -1,0 +1,132 @@
+<launch>
+    <!-- Define paths -->
+    <let name="urdf_path" 
+         value="$(find-pkg-share agv_description)/urdf/AGV_model.xacro" />
+
+     <!-- Gazebo_Worlds paths -->    
+    <let name="worlds_path" 
+         value="$(find-pkg-share agv_bringup)/worlds/AGV_world.sdf" />
+
+    <!-- bridging gazebo and ros2-->
+    <let name="gazebo_config_path"
+         value="$(find-pkg-share agv_bringup)/config/AGV_bridge.yaml" />
+
+    <!-- AGV slam params config-->
+    <let name="agv_slam_params_path"
+         value="$(find-pkg-share agv_bringup)/config/AGV_slam_params.yaml" />
+
+    <!-- Robot State Publisher -->
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <!-- launchin gazebo with emty simulation -->
+    <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+        <arg name="gz_args" value="-r $(var worlds_path)"/>
+        <!-- <arg name="gz_args" value="-r empty.sdf"/> -->
+    </include>
+
+    <!-- Gazebo Traffic Motion -->
+    <executable
+        cmd="ros2 run agv_control AGV_GazeboTrafficMotion"
+        name="agv_gazebotrafficmotion"
+        output="screen"/>
+
+    <!-- Spawning the robot -->
+    <node pkg="ros_gz_sim" exec="create"
+          args="-topic robot_description -name AGV -x -30.0 -y 60.0 -z 0.0 -Y 0.0"/>
+
+    <!-- bridging gazebo and ros2-->
+    <node pkg="ros_gz_bridge" exec="parameter_bridge">
+        <param name="config_file" value="$(var gazebo_config_path)"/>
+    </node>
+
+    <!-- Rviz_Config_Path-->
+    <let name="agv_rviz_config_path"
+         value="$(find-pkg-share agv_description)/rviz/AGV_Rviz_Config.rviz"/>
+
+    <!-- RViz2 node loading the custom config -->
+    <node
+        pkg="rviz2"
+        exec="rviz2"
+        output="screen"
+        args="-d $(var agv_rviz_config_path)">
+
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <!-- Joint State Broadcaster -->
+    <node
+        pkg="controller_manager"
+        exec="spawner"
+        name="joint_state_broadcaster_spawner"
+        args="joint_state_broadcaster --controller-manager /controller_manager"
+        output="screen"/>
+
+    <!-- Ackermann Steering Controller -->
+    <node
+        pkg="controller_manager"
+        exec="spawner"
+        name="ackermann_controller_spawner"
+        args="ackermann_steering_controller --controller-manager /controller_manager --controller-ros-args=-r --controller-ros-args=/ackermann_steering_controller/tf_odometry:=/tf"
+        output="screen"/>
+
+    <!-- NAV2 NAVIGATION -->
+    <include file="$(find-pkg-share agv_bringup)/launch/AGV_bringup_launch.py">
+
+        <arg name="map"
+             value="$(find-pkg-share agv_bringup)/maps/AGV_map.yaml"/>
+
+        <arg name="params_file"
+             value="$(find-pkg-share agv_bringup)/config/AGV_nav2_params.yaml"/>
+
+        <arg name="use_sim_time" value="true"/>
+        <arg name="slam" value="False"/>
+        <arg name="autostart" value="True"/>
+
+    </include>
+
+    <!-- TWIST TO TWISTSTAMPED CONVERTER -->
+    <node
+        pkg="agv_control"
+        exec="AGV_StampedVelocityConverter"
+        name="agv_stampedvelocityconverter"
+        output="screen">
+
+        <param name="use_sim_time" value="true"/>
+
+    </node>
+
+    <!-- Fault Injection Node -->
+    <node
+        pkg="agv_control"
+        exec="AGV_FaultInjector"
+        name="agv_faultinjector"
+        output="screen">
+
+        <param name="use_sim_time" value="true"/>
+
+    </node>
+
+    <!-- Safety Supervision Node -->
+    <node
+        pkg="agv_control"
+        exec="AGV_SafetySupervision"
+        name="agv_safetysupervision"
+        output="screen">
+
+        <param name="use_sim_time" value="true"/>
+
+    </node>
+
+    <!-- Fleet Monitoring Dashboard Node -->
+    <node
+        pkg="agv_control"
+        exec="AGV_FleetMonitoringDashboard"
+        name="agv_fleetmonitoringdashboard"
+        output="screen">
+
+    </node>
+
+</launch>
